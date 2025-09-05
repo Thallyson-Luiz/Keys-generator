@@ -8,8 +8,8 @@
 
 **Gerador de senhas seguro, moderno e totalmente personalizável**
 
-[![Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Acessar-blue?style=for-the-badge)](http://127.0.0.1:8000)
-[![Documentation](https://img.shields.io/badge/📚%20Documentação-Completa-blue?style=for-the-badge)](#documentação)
+[![Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Acessar-blue?style=for-the-badge)](https://thallyson-luiz.github.io/Keys-generator/)
+[![Documentation](https://img.shields.io/badge/📚%20Documentação-Completa-blue?style=for-the-badge)](#-visão-geral)
 
 </div>
 
@@ -110,7 +110,7 @@ Entropia (bits) = Comprimento × log₂(Tamanho do Alfabeto)
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/seu-usuario/Keys-generator.git
+git clone https://github.com/Thallyson-Luiz/Keys-generator.git
 cd Keys-generator
 
 # 2. Inicie um servidor local
@@ -128,7 +128,7 @@ open http://localhost:8000
 
 ```bash
 # Clone e configure
-git clone https://github.com/seu-usuario/Keys-generator.git
+git clone https://github.com/Thallyson-luiz/Keys-generator.git
 cd Keys-generator
 
 # Instale o Sass (Ubuntu/Debian)
@@ -418,8 +418,6 @@ SOFTWARE.
 
 **Desenvolvido com ❤️ por Thallyson Luiz para segurança digital - Versão 1.0.0**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/seu-usuario/Keys-generator)
-[![Stars](https://img.shields.io/github/stars/seu-usuario/Keys-generator?style=for-the-badge)](https://github.com/seu-usuario/Keys-generator/stargazers)
-[![Forks](https://img.shields.io/github/forks/seu-usuario/Keys-generator?style=for-the-badge)](https://github.com/seu-usuario/Keys-generator/network)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/Thallyson-Luiz/Keys-generator)
 
 </div>

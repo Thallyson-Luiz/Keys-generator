@@ -195,7 +195,6 @@ class PasswordGenerator {
     generatePassword() {
         const type = this.passwordTypeSelect.value;
         const length = parseInt(this.passwordLengthSlider.value);
-        
         this.generateBtn.classList.add('loading');
         
         // Password generation methods mapping
