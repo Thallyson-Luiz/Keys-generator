@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keys Generator - Gerador de Senhas Seguro</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/font.all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <div class="container-fluid min-vh-100 d-flex align-items-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-xl-6">
+                    <div class="text-center mb-5 page-load">
+                        <h1 class="display-4 fw-bold text-primary mb-3">
+                            <i class="fas fa-key me-3"></i>Keys Generator
+                        </h1>
+                        <p class="lead text-muted">Gerador de senhas 100% seguro e personalizável</p>
+                    </div>
+
+                    <div class="card shadow-lg border-0 rounded-4 page-load-delay-1">
+                        <div class="card-body p-4">
+                            <div class="mb-4 page-load-delay-2">
+                                <label class="form-label fw-semibold">Tipo de Senha</label>
+                                <select id="passwordType" class="form-select form-select-lg">
+                                    <option value="custom">Personalizadas</option>
+                                    <option value="numeric">Numéricas</option>
+                                    <option value="alphabetic-simple">Alfabéticas Simples</option>
+                                    <option value="alphanumeric">Alfanuméricas</option>
+                                    <option value="with-symbols">Com Símbolos</option>
+                                    <option value="complex-rules">Com Regras de Complexidade</option>
+                                    <option value="readable">Legíveis (Pronunciáveis)</option>
+                                    <option value="passphrase">Frases-senha Curtas</option>
+                                    <option value="pin">PIN</option>
+                                    <option value="wifi-style">Estilo Wi-Fi</option>
+                                </select>
+                            </div>
+
+                            <div id="optionsPanel" class="mb-4 page-load-delay-3">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Tamanho da Senha</label>
+                                    <div class="d-flex align-items-center">
+                                        <div class="range-wrapper flex-grow-1 me-3">
+                                            <input type="range" id="passwordLength" class="form-range" min="4" max="128" value="12">
+                                        </div>
+                                        <span id="lengthValue" class="badge bg-primary fs-6">12</span>
+                                    </div>
+                                </div>
+
+                                <div id="customOptions" class="d-none">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeLowercase" checked>
+                                                <label class="form-check-label" for="includeLowercase">
+                                                    Minúsculas (a-z)
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeUppercase" checked>
+                                                <label class="form-check-label" for="includeUppercase">
+                                                    Maiúsculas (A-Z)
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeNumbers" checked>
+                                                <label class="form-check-label" for="includeNumbers">
+                                                    Números (0-9)
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="includeSymbols">
+                                                <label class="form-check-label" for="includeSymbols">
+                                                    Símbolos (!@#$%^&*)
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="alphabeticOptions" class="d-none">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="alphabeticType" id="lowercaseOnly" value="lowercase" checked>
+                                        <label class="form-check-label" for="lowercaseOnly">
+                                            Apenas minúsculas
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="alphabeticType" id="uppercaseOnly" value="uppercase">
+                                        <label class="form-check-label" for="uppercaseOnly">
+                                            Apenas maiúsculas
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div id="pinOptions" class="d-none">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pinLength" id="pin4" value="4" checked>
+                                        <label class="form-check-label" for="pin4">4 dígitos</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pinLength" id="pin6" value="6">
+                                        <label class="form-check-label" for="pin6">6 dígitos</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="pinLength" id="pin8" value="8">
+                                        <label class="form-check-label" for="pin8">8 dígitos</label>
+                                    </div>
+                                </div>
+
+                                <div id="passphraseOptions" class="d-none">
+                                    <div class="mb-3">
+                                        <label class="form-label">Número de palavras</label>
+                                        <select id="wordCount" class="form-select">
+                                            <option value="2">2 palavras</option>
+                                            <option value="3" selected>3 palavras</option>
+                                            <option value="4">4 palavras</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Separador</label>
+                                        <select id="separator" class="form-select">
+                                            <option value="-">Hífen (-)</option>
+                                            <option value="_">Underscore (_)</option>
+                                            <option value=" ">Espaço ( )</option>
+                                            <option value=".">Ponto (.)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="includeNumbersInPassphrase">
+                                        <label class="form-check-label" for="includeNumbersInPassphrase">
+                                            Incluir números
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mb-4">
+                                <button id="generateBtn" class="btn btn-primary btn-lg rounded-3">
+                                    <i class="fas fa-magic me-2"></i>Gerar Senha
+                                </button>
+                            </div>
+
+                            <div id="passwordResult" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Senha Gerada</label>
+                                    <div class="input-group">
+                                        <input type="text" id="generatedPassword" class="form-control form-control-lg" readonly>
+                                        <button id="copyBtn" class="btn btn-outline-secondary" type="button">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Força da Senha</label>
+                                    <div class="progress" style="height: 8px;">
+                                        <div id="strengthBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small id="strengthText" class="text-muted"></small>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center py-2">
+                                                <small class="text-muted">Comprimento</small>
+                                                <div id="passwordLengthInfo" class="fw-bold"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center py-2">
+                                                <small class="text-muted">Entropia</small>
+                                                <div id="passwordEntropy" class="fw-bold"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Suas senhas são geradas localmente e nunca são enviadas para servidores externos
+                        </small>
+                    </div>
+                    <div class="text-center mt-4">
+                        <small class="text-muted">
+                            Desenvolvido com
+                            <i class="fas fa-heart me-1 text-danger"></i>
+                            Por Thallyson Luiz
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="copyToast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong class="me-auto">Sucesso</strong>
+            </div>
+            <div class="toast-body">
+                Senha copiada para a área de transferência!
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
